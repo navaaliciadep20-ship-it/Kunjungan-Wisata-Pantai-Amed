@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wisata Pantai Amed - Karangasem, Bali</title>
+  <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap)" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .app-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      margin-bottom: 25px;
+      position: sticky;
+      top: 20px;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, #00d4aa, #00a8cc);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 18px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: transparent;
+      color: #555;
+      position: relative;
+    }
+
+    .nav-btn:hover {
+      background: rgba(102, 126, 234, 0.1);
+      color: #667eea;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .nav-btn .icon {
+      margin-right: 8px;
+    }
+
+    /* Page Container */
+    .page {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Section - Beranda */
+    .hero {
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), 
+                  url('[images.unsplash.com](https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=1600&q=80)');
+      background-size: cover;
+      background-position: center;
+      border-radius: 30px;
+      padding: 80px 50px;
+      color: white;
+      text-align: center;
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(102, 126, 234, 0.3), rgba(240, 147, 251, 0.3));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 800;
+      margin-bottom: 15px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero p {
+      font-size: 20px;
+      opacity: 0.95;
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 14px;
+    }
+
+    /* Info Cards */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    .info-card .icon-wrapper {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .info-card.blue .icon-wrapper { background: linear-gradient(135deg, #667eea, #764ba2); }
+    .info-card.green .icon-wrapper { background: linear-gradient(135deg, #00d4aa, #00a8cc); }
+    .info-card.orange .icon-wrapper { background: linear-gradient(135deg, #f093fb, #f5576c); }
+    .info-card.yellow .icon-wrapper { background: linear-gradient(135deg, #ffecd2, #fcb69f); }
+
+    .info-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .info-card p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    /* Description Section */
+    .description-section {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+    }
+
+    .description-section h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .description-section p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Form Sections */
+    .form-container {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .form-header h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .form-header p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .form-section {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #667eea;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(102, 126, 234, 0.2);
+    }
+
+    .section-title .icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #444;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #e8e8e8;
+      border-radius: 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      background: #fafafa;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #667eea;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-group select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='[w3.org](http://www.w3.org/2000/svg)' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23667eea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+      background-size: 18px;
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 16px 30px;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #00d4aa, #00a8cc);
+      color: white;
+      box-shadow: 0 10px 30px rgba(0, 212, 170, 0.4);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(0, 212, 170, 0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #667eea;
+      border: 2px solid #667eea;
+    }
+
+    .btn-outline:hover {
+      background: rgba(102, 126, 234, 0.1);
+    }
+
+    /* Data Table */
+    .data-section {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+      overflow-x: auto;
+    }
+
+    .data-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .data-header h2 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .data-stats {
+      display: flex;
+      gap: 20px;
+    }
+
+    .stat-item {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      padding: 12px 24px;
+      border-radius: 12px;
+      color: white;
+      text-align: center;
+    }
+
+    .stat-item .number {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .stat-item .label {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 15px 12px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+
+    th:first-child { border-radius: 12px 0 0 0; }
+    th:last-child { border-radius: 0 12px 0 0; }
+
+    tbody tr {
+      transition: all 0.3s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(102, 126, 234, 0.05);
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fafafa;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #999;
+    }
+
+    .empty-state .icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    /* Progress Steps */
+    .progress-steps {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 40px;
+      gap: 10px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #e8e8e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      color: #999;
+      transition: all 0.3s ease;
+    }
+
+    .step.active .step-circle,
+    .step.completed .step-circle {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+    }
+
+    .step-line {
+      width: 60px;
+      height: 3px;
+      background: #e8e8e8;
+      border-radius: 10px;
+    }
+
+    .step.completed + .step-line,
+    .step-line.active {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    /* Alert */
+    .alert {
+      padding: 15px 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      animation: slideIn 0.3s ease;
+    }
+
+    .alert.success {
+      background: linear-gradient(135deg, rgba(0, 212, 170, 0.1), rgba(0, 168, 204, 0.1));
+      border: 1px solid #00d4aa;
+      color: #00a8cc;
+    }
+
+    .alert.show {
+      display: flex;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: white;
+      font-size: 13px;
+      margin-top: 20px;
+    }
+
+    footer a {
+      color: white;
+      text-decoration: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+      }
+
+      .nav-menu {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .nav-btn {
+        padding: 10px 16px;
+        font-size: 13px;
+      }
+
+      .hero {
+        padding: 50px 25px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .form-container,
+      .data-section {
+        padding: 25px;
+      }
+
+      .btn-group {
+        flex-direction: column;
+      }
+
+      .data-stats {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .progress-steps {
+        flex-wrap: wrap;
+      }
+
+      .step-line {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="logo">
+      <div class="logo-icon">🏝️</div>
+      <span class="logo-text">Pantai Amed</span>
+    </div>
+    <div class="nav-menu">
+      <button class="nav-btn active" onclick="showPage('beranda')">
+        <span class="icon">🏠</span>Beranda
+      </button>
+      <button class="nav-btn" onclick="showPage('profil')">
+        <span class="icon">👤</span>Profil Wisatawan
+      </button>
+      <button class="nav-btn" onclick="showPage('aktivitas')">
+        <span class="icon">🏄</span>Data Aktivitas
+      </button>
+      <button class="nav-btn" onclick="showPage('data')">
+        <span class="icon">📊</span>Data Tersimpan
+      </button>
+    </div>
+  </nav>
+
+  <!-- Page 1: Beranda -->
+  <div id="beranda" class="page active">
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Pantai Amed</h1>
+        <p>Surga tersembunyi di timur Bali dengan keindahan bawah laut yang memukau</p>
+        <div class="hero-badge">
+          📍 Karangasem, Bali, Indonesia
+        </div>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card blue">
+        <div class="icon-wrapper">🤿</div>
+        <h3>Snorkeling & Diving</h3>
+        <p>Jelajahi terumbu karang yang masih alami dan bertemu dengan beragam biota laut eksotis.</p>
+      </div>
+      <div class="info-card green">
+        <div class="icon-wrapper">🌅</div>
+        <h3>Sunrise Spektakuler</h3>
+        <p>Nikmati pemandangan matahari terbit dengan latar belakang Gunung Agung yang megah.</p>
+      </div>
+      <div class="info-card orange">
+        <div class="icon-wrapper">⛵</div>
+        <h3>Perahu Jukung</h3>
+        <p>Saksikan armada perahu tradisional nelayan yang menjadi ikon khas Pantai Amed.</p>
+      </div>
+      <div class="info-card yellow">
+        <div class="icon-wrapper">🎣</div>
+        <h3>Desa Nelayan</h3>
+        <p>Rasakan suasana autentik kehidupan nelayan tradisional Bali yang masih terjaga.</p>
+      </div>
+    </div>
+
+    <div class="description-section">
+      <h2>🏝️ Tentang Pantai Amed</h2>
+      <p>
+        <strong>Pantai Amed</strong> terletak di pesisir timur Pulau Bali, tepatnya di Kabupaten Karangasem, 
+        sekitar 2,5 jam perjalanan dari Bandara Ngurah Rai. Pantai ini merupakan rangkaian dari beberapa 
+        desa nelayan yang membentang sepanjang garis pantai, menawarkan pemandangan laut biru jernih 
+        dengan latar belakang Gunung Agung yang megah.
+      </p>
+      <p>
+        Keunikan Amed terletak pada <strong>keindahan bawah lautnya</strong> yang masih sangat terjaga. 
+        Terumbu karang yang sehat menjadi rumah bagi ribuan spesies ikan tropis, menjadikannya destinasi 
+        favorit para penyelam dan snorkeler dari seluruh dunia. Selain itu, terdapat pula bangkai kapal 
+        USS Liberty dari Perang Dunia II yang kini menjadi spot diving legendaris.
+      </p>
+      <p>
+        Berbeda dengan pantai-pantai di selatan Bali yang ramai, <strong>Amed menawarkan ketenangan</strong> 
+        dan suasana autentik pedesaan Bali. Deretan perahu jukung berwarna-warni yang bersandar di pantai 
+        menjadi pemandangan khas yang sangat fotogenik, terutama saat matahari terbit.
+      </p>
+
+      <div class="gallery">
+        <img src="[images.unsplash.com](https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=400&q=80)" alt="Bali Beach">
+        <img src="[images.unsplash.com](https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=400&q=80)" alt="Underwater">
+        <img src="[images.unsplash.com](https://images.unsplash.com/photo-1559628233-100c798642d4?auto=format&fit=crop&w=400&q=80)" alt="Sunrise">
+        <img src="[images.unsplash.com](https://images.unsplash.com/photo-1573790387438-4da905039392?auto=format&fit=crop&w=400&q=80)" alt="Boat">
+      </div>
+    </div>
+
+    <div class="btn-group" style="max-width: 500px; margin: 0 auto;">
+      <button class="btn btn-primary" onclick="showPage('profil')">
+        Mulai Pendataan 📝
+      </button>
+    </div>
+  </div>
+
+  <!-- Page 2: Profil Wisatawan -->
+  <div id="profil" class="page">
+    <div class="form-container">
+      <div class="form-header">
+        <h2>👤 Profil Wisatawan</h2>
+        <p>Silakan lengkapi data diri Anda sebagai pengunjung Pantai Amed</p>
+      </div>
+
+      <div class="progress-steps">
+        <div class="step active">
+          <div class="step-circle">1</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-circle">2</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-circle">3</div>
+        </div>
+      </div>
+
+      <div id="alertProfil" class="alert success">
+        ✅ Data profil berhasil disimpan! Silakan lanjut ke halaman Aktivitas.
+      </div>
+
+      <form id="profilForm">
+        <div class="form-section">
+          <div class="section-title">
+            <div class="icon">📋</div>
+            Data Identitas
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nama / Kode Responden</label>
+              <input type="text" id="nama" placeholder="Masukkan nama (opsional)">
+            </div>
+            <div class="form-group">
+              <label>Usia *</label>
+              <select id="usia" required>
+                <option value="">-- Pilih Rentang Usia --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Jenis Kelamin *</label>
+              <select id="jk" required>
+                <option value="">-- Pilih --</option>
+                <option>Laki-laki</option>
+                <option>Perempuan</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Profesi *</label>
+              <select id="profesi" required>
+                <option value="">-- Pilih Profesi --</option>
+                <option>Pelajar / Mahasiswa</option>
+                <option>Pegawai Negeri</option>
+                <option>Karyawan Swasta</option>
+                <option>Wiraswasta</option>
+                <option>Pekerja Pariwisata</option>
+                <option>Profesional</option>
+                <option>Ibu Rumah Tangga</option>
+                <option>Lainnya</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="section-title">
+            <div class="icon">🌍</div>
+            Asal Kunjungan
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Tipe Wisatawan *</label>
+              <select id="asal_tipe" required>
+                <option value="">-- Pilih --</option>
+                <option value="dom">Wisatawan Domestik (Indonesia)</option>
+                <option value="int">Wisatawan Mancanegara</option>
+              </select>
+            </div>
+            <div class="form-group" id="asal_dom">
+              <label>Provinsi Asal</label>
+              <select id="asal_dom_select">
+                <option value="">-- Pilih Provinsi --</option>
+              </select>
+            </div>
+            <div class="form-group" id="asal_int" style="display:none">
+              <label>Negara Asal</label>
+              <select id="asal_int_select">
+                <option value="">-- Pilih Negara --</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn btn-outline" onclick="showPage('beranda')">
+            ← Kembali
+          </button>
+          <button type="submit" class="btn btn-primary">
+            Simpan & Lanjutkan →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Page 3: Data Aktivitas -->
+  <div id="aktivitas" class="page">
+    <div class="form-container">
+      <div class="form-header">
+        <h2>🏄 Data Aktivitas & Pengalaman</h2>
+        <p>Bagikan pengalaman kunjungan Anda di Pantai Amed</p>
+      </div>
+
+      <div class="progress-steps">
+        <div class="step completed">
+          <div class="step-circle">✓</div>
+        </div>
+        <div class="step-line active"></div>
+        <div class="step active">
+          <div class="step-circle">2</div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-circle">3</div>
+        </div>
+      </div>
+
+      <div id="alertAktivitas" class="alert success">
+        ✅ Data aktivitas berhasil disimpan! Lihat di halaman Data Tersimpan.
+      </div>
+
+      <form id="aktivitasForm">
+        <div class="form-section">
+          <div class="section-title">
+            <div class="icon">🎯</div>
+            Tujuan & Aktivitas
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Tujuan Kunjungan *</label>
+              <select id="tujuan" required>
+                <option value="">-- Pilih Tujuan --</option>
+                <option>Rekreasi</option>
+                <option>Olahraga</option>
+                <option>Water Sport</option>
+                <option>Fotografi</option>
+                <option>Edukasi</option>
+                <option>Penelitian</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Jenis Aktivitas *</label>
+              <select id="aktivitas" required>
+                <option value="">-- Pilih Aktivitas --</option>
+                <option>Berenang</option>
+                <option>Surfing</option>
+                <option>Snorkeling</option>
+                <option>Diving</option>
+                <option>Jet Ski</option>
+                <option>Banana Boat</option>
+                <option>Bersantai</option>
+                <option>Fotografi</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Waktu Kedatangan *</label>
+              <input type="time" id="waktu" required>
+            </div>
+            <div class="form-group">
+              <label>Lama Kunjungan *</label>
+              <select id="lama" required>
+                <option value="">-- Pilih Durasi --</option>
+                <option>&lt; 1 Jam</option>
+                <option>1 - 2 Jam</option>
+                <option>2 - 4 Jam</option>
+                <option>&gt; 4 Jam</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="section-title">
+            <div class="icon">📍</div>
+            Zona & Keamanan
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Zona Aktivitas *</label>
+              <select id="zona" required>
+                <option value="">-- Pilih Zona --</option>
+                <option>Zona A - Pantai Utama</option>
+                <option>Zona B - Area Snorkeling</option>
+                <option>Zona C - Area Diving</option>
+                <option>Zona D - Dermaga Jukung</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Persepsi Keamanan *</label>
+              <select id="aman" required>
+                <option value="">-- Pilih --</option>
+                <option>Sangat Aman</option>
+                <option>Aman</option>
+                <option>Cukup Aman</option>
+                <option>Kurang Aman</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Kejadian Berisiko</label>
+              <select id="risiko" required>
+                <option value="">-- Pilih --</option>
+                <option>Tidak Ada</option>
+                <option>Terbawa Arus</option>
+                <option>Terjatuh</option>
+                <option>Tersengat Ubur-ubur</option>
+                <option>Lainnya</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Tingkat Kepadatan *</label>
+              <select id="padat" required>
+                <option value="">-- Pilih --</option>
+                <option>Sangat Sepi</option>
+                <option>Sepi</option>
+                <option>Sedang</option>
+                <option>Ramai</option>
+                <option>Sangat Ramai</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn btn-outline" onclick="showPage('profil')">
+            ← Kembali
+          </button>
+          <button type="submit" class="btn btn-secondary">
+            💾 Simpan Data Kunjungan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Page 4: Data Tersimpan -->
+  <div id="data" class="page">
+    <div class="data-section">
+      <div class="data-header">
+        <h2>📊 Data Kunjungan Tersimpan</h2>
+        <div class="data-stats">
+          <div class="stat-item">
+            <div class="number" id="totalData">0</div>
+            <div class="label">Total Data</div>
+          </div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>Profesi</th>
+            <th>Asal</th>
+            <th>Usia</th>
+            <th>JK</th>
+            <th>Tujuan</th>
+            <th>Aktivitas</th>
+            <th>Zona</th>
+            <th>Keamanan</th>
+            <th>Kepadatan</th>
+          </tr>
+        </thead>
+        <tbody id="dataBody">
+        </tbody>
+      </table>
+
+      <div id="emptyState" class="empty-state">
+        <div class="icon">📭</div>
+        <h3>Belum Ada Data</h3>
+        <p>Data kunjungan wisatawan akan muncul di sini setelah disimpan.</p>
+        <button class="btn btn-primary" style="max-width: 300px; margin: 20px auto;" onclick="showPage('profil')">
+          Mulai Pendataan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 Sistem Informasi Wisata Pantai Amed | Karangasem, Bali
+  </footer>
+</div>
+
+<script>
+// Data Storage
+let profilData = {};
+let dataCount = 0;
+
+// Provinsi Indonesia
+const provinsi = [
+  "Aceh","Sumatera Utara","Sumatera Barat","Riau","Kepulauan Riau","Jambi",
+  "Sumatera Selatan","Bangka Belitung","Bengkulu","Lampung","DKI Jakarta",
+  "Jawa Barat","Jawa Tengah","DI Yogyakarta","Jawa Timur","Banten","Bali",
+  "Nusa Tenggara Barat","Nusa Tenggara Timur","Kalimantan Barat","Kalimantan Tengah",
+  "Kalimantan Selatan","Kalimantan Timur","Kalimantan Utara","Sulawesi Utara",
+  "Gorontalo","Sulawesi Tengah","Sulawesi Barat","Sulawesi Selatan","Sulawesi Tenggara",
+  "Maluku","Maluku Utara","Papua","Papua Barat","Papua Selatan","Papua Tengah",
+  "Papua Pegunungan","Papua Barat Daya"
+].sort();
+
+// Negara
+const negara = [
+  "Afghanistan","Albania","Algeria","Andorra","Angola","Argentina","Armenia",
+  "Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Belarus",
+  "Belgium","Belize","Bolivia","Brazil","Brunei","Bulgaria","Cambodia","Cameroon",
+  "Canada","Chile","China","Colombia","Costa Rica","Croatia","Cuba","Cyprus",
+  "Czech Republic","Denmark","Dominican Republic","Ecuador","Egypt","Estonia",
+  "Ethiopia","Finland","France","Georgia","Germany","Ghana","Greece","Guatemala",
+  "Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy",
+  "Jamaica","Japan","Jordan","Kazakhstan","Kenya","Kuwait","Laos","Latvia","Lebanon",
+  "Lithuania","Luxembourg","Malaysia","Maldives","Mexico","Mongolia","Morocco",
+  "Myanmar","Nepal","Netherlands","New Zealand","Nigeria","Norway","Oman","Pakistan",
+  "Panama","Peru","Philippines","Poland","Portugal","Qatar","Romania","Russia",
+  "Saudi Arabia","Singapore","Slovakia","South Africa","South Korea","Spain",
+  "Sri Lanka","Sweden","Switzerland","Syria","Taiwan","Thailand","Turkey","Ukraine",
+  "United Arab Emirates","United Kingdom","United States","Vietnam","Yemen","Zambia","Zimbabwe"
+];
+
+// Populate dropdowns
+provinsi.forEach(p => {
+  document.getElementById('asal_dom_select').innerHTML += `<option>${p}</option>`;
+});
+
+negara.forEach(n => {
+  document.getElementById('asal_int_select').innerHTML += `<option>${n}</option>`;
+});
+
+// Usia options
+for (let u = 17; u <= 40; u += 5) {
+  document.getElementById('usia').innerHTML += `<option>${u} - ${u + 4} Tahun</option>`;
+}
+document.getElementById('usia').innerHTML += '<option>45 Tahun Keatas</option>';
+
+// Toggle asal
+document.getElementById('asal_tipe').addEventListener('change', function() {
+  document.getElementById('asal_dom').style.display = this.value === 'dom' ? 'block' : 'none';
+  document.getElementById('asal_int').style.display = this.value === 'int' ? 'block' : 'none';
+});
+
+// Page Navigation
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+  
+  document.getElementById(pageId).classList.add('active');
+  event.target.closest('.nav-btn')?.classList.add('active') || 
+    document.querySelector(`.nav-btn[onclick*="${pageId}"]`).classList.add('active');
+  
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Form Profil Submit
+document.getElementById('profilForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const asalTipe = document.getElementById('asal_tipe').value;
+  const asalVal = asalTipe === 'dom' 
+    ? document.getElementById('asal_dom_select').value 
+    : document.getElementById('asal_int_select').value;
+  
+  profilData = {
+    nama: document.getElementById('nama').value || '-',
+    usia: document.getElementById('usia').value,
+    jk: document.getElementById('jk').value,
+    profesi: document.getElementById('profesi').value,
+    asal: asalVal
+  };
+  
+  document.getElementById('alertProfil').classList.add('show');
+  setTimeout(() => {
+    document.getElementById('alertProfil').classList.remove('show');
+    showPage('aktivitas');
+  }, 1500);
+});
+
+// Form Aktivitas Submit
+document.getElementById('aktivitasForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  if (!profilData.usia) {
+    alert('Silakan isi data profil terlebih dahulu!');
+    showPage('profil');
+    return;
+  }
+  
+  dataCount++;
+  
+  const zonaShort = document.getElementById('zona').value.split(' - ')[0];
+  
+  const row = `<tr>
+    <td>${dataCount}</td>
+    <td>${profilData.nama}</td>
+    <td>${profilData.profesi}</td>
+    <td>${profilData.asal}</td>
+    <td>${profilData.usia}</td>
+    <td>${profilData.jk}</td>
+    <td>${document.getElementById('tujuan').value}</td>
+    <td>${document.getElementById('aktivitas').value}</td>
+    <td>${zonaShort}</td>
+    <td>${document.getElementById('aman').value}</td>
+    <td>${document.getElementById('padat').value}</td>
+  </tr>`;
+  
+  document.getElementById('dataBody').innerHTML += row;
+  document.getElementById('totalData').textContent = dataCount;
+  document.getElementById('emptyState').style.display = 'none';
+  
+  document.getElementById('alertAktivitas').classList.add('show');
+  setTimeout(() => {
+    document.getElementById('alertAktivitas').classList.remove('show');
+  }, 2000);
+  
+  // Reset forms
+  this.reset();
+  document.getElementById('profilForm').reset();
+  profilData = {};
+});
+</script>
+
+</body>
+</html>
